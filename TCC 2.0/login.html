@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIDRATECH - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cor-fundo-login: #c1e39a;
+            --cor-acao: #558b2f;
+            --cor-texto-escuro: #333;
+            --cor-texto-claro: #fff;
+            --cor-borda-input: #ccc;
+            --cor-texto-boas-vindas: #387038;
+            --cor-google: #DB4437;
+            --cor-facebook: #4267B2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            background-color: var(--cor-fundo-login);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--cor-texto-escuro);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 350px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-area {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+        .logo-nome {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--cor-texto-escuro);
+            margin-top: 5px;
+        }
+
+        .boas-vindas {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--cor-texto-boas-vindas);
+            margin-bottom: 30px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px;
+            border: 1px solid var(--cor-borda-input);
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-entrar {
+            background-color: var(--cor-acao);
+            color: var(--cor-texto-claro);
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-entrar:hover {
+            background-color: #4a7a28;
+            transform: translateY(-1px);
+        }
+        
+        .password-forgot {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .link-esqueci-senha {
+            font-size: 0.9em;
+            color: var(--cor-texto-escuro);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .link-esqueci-senha:hover {
+            color: var(--cor-acao);
+        }
+        
+        .social-login-separator {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .social-login-separator::before,
+        .social-login-separator::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--cor-borda-input);
+            margin: 0 10px;
+        }
+
+        .social-buttons-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .btn-social {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: var(--cor-texto-claro);
+            border: 1px solid var(--cor-borda-input);
+            
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--cor-texto-escuro);
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, opacity 0.3s;
+        }
+
+        .btn-social:hover {
+            background-color: #f5f5f5;
+            opacity: 1;
+        }
+
+
+
+        .register-prompt {
+            border-top: 1px solid var(--cor-borda-input);
+            padding-top: 20px;
+        }
+        
+        .register-prompt p {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .btn-cadastrar-novo {
+            background-color: var(--cor-texto-escuro);
+            color: var(--cor-texto-claro);
+            width: 100%;
+        }
+
+        .btn-cadastrar-novo:hover {
+            background-color: #555;
+        }
+
+        @media (max-width: 400px) {
+            .login-container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <div class="logo-area">
+            <img src="img/imagem.png" alt="Logotipo da HIDRATECH" class="login-logo-img" onerror="this.onerror=null; this.src='https://placehold.co/80x80/8bc34a/fff?text=Logo'">
+            <span class="logo-nome">HIDRATECH</span>
+        </div>
+
+        <h2 class="boas-vindas">Seja Bem Vindo(a)!</h2>
+
+        <form class="login-form" action="#" method="POST">
+            
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder="Email" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="senha" name="senha" placeholder="Senha" required>
+            </div>
+            
+            <button type="submit" class="btn-entrar">Entrar</button>
+        </form>
+
+        <div class="password-forgot">
+            <a href="#" class="link-esqueci-senha">Esqueceu a senha?</a>
+        </div>
+
+        <div class="social-login-separator">
+            <span>OU ENTRE COM</span>
+        </div>
+
+        <div class="social-buttons-container">
+            <button class="btn-social" onclick="alert('Funcionalidade de Login com Google')">
+                <svg viewBox="0 0 48 48" class="icon-social" width="20" height="20" aria-hidden="true" style="margin-right: 8px;">
+                    <path fill="#FFC107" d="M43.61,20.08a22,22,0,0,0-1.07-5.59H24v10h11.83a11.75,11.75,0,0,1-4.75,7.74l8.13,6.29a21.43,21.43,0,0,0,6.29-15.65Z"></path>
+                    <path fill="#FF3D00" d="M24,44c6.23,0,11.45-2.07,15.27-5.65l-8.13-6.29a12,12,0,0,1-7.14,2.39c-3.48,0-6.44-1.87-8.15-4.63l-8.4,6.54a22,22,0,0,0,16.89,8.08Z"></path>
+                    <path fill="#4CAF50" d="M15.85,28.89a12,12,0,0,1,0-7.78L7.45,14.57a22,22,0,0,0,0,18.86Z"></path>
+                    <path fill="#1976D2" d="M24,14.41c3.19,0,5.65,1.16,7.43,2.83l6.58-6.58A22,22,0,0,0,7.45,14.57L15.85,21.1A11.9,11.9,0,0,1,24,14.41Z"></path>
+                </svg>
+                Google
+            </button>
+            
+            <button class="btn-social" onclick="alert('Funcionalidade de Login com Facebook')">
+                <svg viewBox="0 0 24 24" class="icon-social" width="20" height="20" aria-hidden="true" style="margin-right: 8px;">
+                    <path fill="#4267B2" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm3 8h-2c-1.104 0-1 0.333-1 1v2h3l-1 3h-2v7h-3v-7H8V11h2V9c0-2.209 1.493-4 4-4 .953 0 1.843.071 2 .103V8z"/>
+                </svg>
+                Facebook
+            </button>
+        </div>
+
+        <div class="register-prompt">
+            <p>Novo aqui?</p>
+            <button class="btn-acao btn-cadastrar-novo" onclick="window.location.href='cadastro.html'">
+                Cadastrar-se
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

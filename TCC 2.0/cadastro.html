@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIDRATECH - Acesso</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cor-fundo: #c1e39a;
+            --cor-acao: #558b2f;
+            --cor-texto-escuro: #333;
+            --cor-texto-claro: #fff;
+            --cor-borda-input: #ccc;
+            --cor-texto-titulo: #387038;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            background-color: var(--cor-fundo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--cor-texto-escuro);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 350px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Estilos do Logo */
+        .logo-area {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+        }
+
+        .logo-nome {
+            font-size: 1em;
+            font-weight: 700;
+            color: var(--cor-texto-escuro);
+            margin-top: 5px;
+        }
+
+        .titulo-form {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--cor-texto-titulo);
+            margin-bottom: 30px;
+        }
+
+        /* Estilos Comuns de Formulário e Botões */
+        .form-area form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px;
+            border: 1px solid var(--cor-borda-input);
+            border-radius: 8px;
+            font-size: 1em;
+            outline: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-acao {
+            background-color: var(--cor-acao);
+            color: var(--cor-texto-claro);
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-acao:hover {
+            background-color: #4a7a28;
+            transform: translateY(-1px);
+        }
+
+        /* Estilos dos Links de Alternância */
+        .link-alternancia {
+            font-size: 0.9em;
+            color: var(--cor-texto-escuro);
+            margin-top: 20px;
+        }
+
+        .link-alternancia a {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--cor-texto-escuro);
+            text-decoration: none;
+            margin-top: 5px;
+            border-bottom: 2px solid var(--cor-texto-escuro);
+            display: inline-block;
+            padding-bottom: 2px;
+            cursor: pointer; /* Indica que é clicável */
+        }
+
+        .link-alternancia a:hover {
+            color: var(--cor-acao);
+            border-bottom-color: var(--cor-acao);
+        }
+
+        /* Esconde o formulário de Cadastro por padrão */
+        #cadastro-form-container {
+            display: none;
+        }
+
+        /* Ajuste o espaçamento para o formulário de cadastro */
+        #cadastro-form-container form {
+            gap: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="logo-area">
+            <img src="img/" alt="Logotipo da HIDRATECH" class="logo-img">
+            <span class="logo-nome">HIDRATECH</span>
+        </div>
+
+        <div id="login-form-container" class="form-area">
+            
+            <h2 class="titulo-form">Seja Bem Vindo(a)!</h2>
+
+            <form action="#" method="POST">
+                
+                <div class="input-group">
+                    <input type="email" id="email-login" name="email" placeholder="Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="senha-login" name="senha" placeholder="Senha" required>
+                </div>
+                
+                <button type="submit" class="btn-acao">Entrar</button>
+            </form>
+
+            <p class="link-alternancia">
+                Não tem conta? Plante com a gente!
+                <a onclick="alternarForm('cadastro')">Cadastrar-se</a>
+            </p>
+        </div>
+
+        <div id="cadastro-form-container" class="form-area">
+            
+            <h2 class="titulo-form">Criar uma conta</h2>
+
+            <form action="#" method="POST">
+                
+                <div class="input-group">
+                    <input type="text" id="nome-cadastro" name="nome" placeholder="Nome" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" id="email-cadastro" name="email" placeholder="Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="tel" id="telefone-cadastro" name="telefone" placeholder="Telefone" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="senha-cadastro" name="senha" placeholder="Senha" required>
+                </div>
+                
+                <button type="submit" class="btn-acao">Cadastrar-se</button>
+            </form>
+            
+            <p class="link-alternancia">
+                Já tem uma conta? 
+                <a onclick="alternarForm('login')">Faça Login</a>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        function alternarForm(form) {
+            const login = document.getElementById('login-form-container');
+            const cadastro = document.getElementById('cadastro-form-container');
+
+            if (form === 'cadastro') {
+                login.style.display = 'none';
+                cadastro.style.display = 'block';
+            } else {
+                cadastro.style.display = 'none';
+                login.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
